@@ -1,5 +1,5 @@
 ### Создание первого клиента
-POST http://localhost:8000/clients
+POST http://localhost:8000/api/clients
 Content-Type: application/json
 
 {
@@ -8,7 +8,7 @@ Content-Type: application/json
 }
 
 ### Создание второго клиента
-POST http://localhost:8000/clients
+POST http://localhost:8000/api/clients
 Content-Type: application/json
 
 {
@@ -16,16 +16,23 @@ Content-Type: application/json
   "email": "petr@example.com"
 }
 
+### Список клиентов со счетами
+GET http://localhost:8000/api/clients
+
+### Клиент по id
+GET http://localhost:8000/api/clients/1
+
 ### Открытие счёта первого клиента
-POST http://localhost:8000/accounts
+POST http://localhost:8000/api/accounts
 Content-Type: application/json
 
 {
-  "clientId": 1
+  "clientId": 1,
+  "accountNumber": "ACC-001"
 }
 
 ### Открытие счёта второго клиента
-POST http://localhost:8000/accounts
+POST http://localhost:8000/api/accounts
 Content-Type: application/json
 
 {
@@ -33,8 +40,11 @@ Content-Type: application/json
   "accountNumber": "ACC-002"
 }
 
+### Счета клиента
+GET http://localhost:8000/api/accounts?clientId=1
+
 ### Успешный перевод
-POST http://localhost:8000/transfer
+POST http://localhost:8000/api/transfers
 Content-Type: application/json
 
 {
@@ -44,7 +54,7 @@ Content-Type: application/json
 }
 
 ### Перевод с отрицательной суммой - 400
-POST http://localhost:8000/transfer
+POST http://localhost:8000/api/transfers
 Content-Type: application/json
 
 {
@@ -54,7 +64,7 @@ Content-Type: application/json
 }
 
 ### Перевод с нулевой суммой - 400
-POST http://localhost:8000/transfer
+POST http://localhost:8000/api/transfers
 Content-Type: application/json
 
 {
@@ -64,7 +74,7 @@ Content-Type: application/json
 }
 
 ### Перевод на несуществующий счёт - 404
-POST http://localhost:8000/transfer
+POST http://localhost:8000/api/transfers
 Content-Type: application/json
 
 {
@@ -74,7 +84,7 @@ Content-Type: application/json
 }
 
 ### Недостаточно средств - 409
-POST http://localhost:8000/transfer
+POST http://localhost:8000/api/transfers
 Content-Type: application/json
 
 {
@@ -83,8 +93,8 @@ Content-Type: application/json
   "amount": 999999999.00
 }
 
-###Некорректный JSON (400)
-POST http://localhost:8000/transfer
+### Некорректный JSON - 400
+POST http://localhost:8000/api/transfers
 Content-Type: application/json
 
 {
