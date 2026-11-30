@@ -1,13 +1,11 @@
 package com.minibank;
 
-import com.minibank.server.http.BankHttpServer;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+@SpringBootApplication
 public class Main {
-
-  public static void main(String[] args) throws Exception {
-    BankService bank = new BankService();
-
-    BankHttpServer server = new BankHttpServer(bank, 8000);
-    server.start();
-  }
+    public static void main(String[] args) {
+        SpringApplication.run(Main.class, args);
+    }
 }
