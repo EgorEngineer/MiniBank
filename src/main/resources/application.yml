@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: minibank
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/MiniBank}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+    properties:
+      hibernate:
+        show_sql: true
+        format_sql: true
+        generate_statistics: true
+
+  liquibase:
+    change-log: classpath:DB/migrations/changelogMain.xml
+
+server:
+  port: 8000
+
+minibank:
+  large-transfer-threshold: 100000

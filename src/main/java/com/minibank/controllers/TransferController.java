@@ -20,14 +20,22 @@ public class TransferController {
     }
 
     @PostMapping
-    public ResponseEntity<SuccessResponse> transfer(@RequestBody TransferRequest request) {
-        transferService.transfer(request.fromAccountId(), request.toAccountId(), request.amount());
-        return ResponseEntity.ok(new SuccessResponse("Transfer completed successfully"));
+    public ResponseEntity<TransferResponse> transfer(@RequestBody TransferRequest request) {
+        TransferService.TransferResult result = transferService.transfer(
+                request.fromAccountId(), request.toAccountId(), request.amount());
+        return ResponseEntity.ok(TransferResponse.from(result));
     }
 
     public record TransferRequest(Long fromAccountId, Long toAccountId, BigDecimal amount) {
     }
 
-    public record SuccessResponse(String message) {
+    public record TransferResponse(String message, boolean largeTransfer, BigDecimal largeTransferThreshold) {
+
+        public static TransferResponse from(TransferService.TransferResult result) {
+            String message = result.largeTransfer()
+                    ? "Transfer completed successfully (large transfer)"
+                    : "Transfer completed successfully";
+            return new TransferResponse(message, result.largeTransfer(), result.largeTransferThreshold());
+        }
     }
 }

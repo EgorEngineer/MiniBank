@@ -51,6 +51,6 @@ public class ClientService {
 
     @Transactional(readOnly = true)
     public List<Account> getAccountsForClient(Long clientId) {
-        return accountRepository.findByClientId(clientId);
+        return accountRepository.findByClientIdOrderByIdAsc(clientId);
     }
 }

@@ -42,7 +42,7 @@ public class AccountService {
 
     @Transactional(readOnly = true)
     public List<Account> getAccountsByClientId(Long clientId) {
-        return accountRepository.findByClientId(clientId);
+        return accountRepository.findByClientIdOrderByIdAsc(clientId);
     }
 
     @Transactional
