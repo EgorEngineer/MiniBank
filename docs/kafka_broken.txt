@@ -1,0 +1,25 @@
+21:51:37.461 INFO  [main] c.minibank.kafka.KafkaBehaviorDemo - DEMO STEP 1: sending the same event twice, eventId=evt-demo-1
+21:51:37.501 INFO  [main] c.m.kafka.TransferEventProducer - Event evt-demo-1 sent to topic events
+21:51:37.502 INFO  [main] c.m.kafka.TransferEventProducer - Event evt-demo-1 sent to topic events
+21:51:37.539 INFO  [event-consumer] c.m.kafka.TransferEventConsumer - Notification delivered: eventId=evt-demo-1, fromAccountId=1, toAccountId=2, amount=250.00
+21:51:37.539 INFO  [event-consumer] c.m.kafka.TransferEventConsumer - Notification delivered: eventId=evt-demo-1, fromAccountId=1, toAccountId=2, amount=250.00
+21:51:40.003 INFO  [main] c.minibank.kafka.KafkaBehaviorDemo - DEMO STEP 2: sending a corrupted message to events
+Exception in thread "event-consumer" tools.jackson.core.exc.StreamReadException: Unexpected character ('b' (code 98)): was expecting double-quote to start property name
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN]
+	at tools.jackson.core.JsonParser._constructReadException(JsonParser.java:1856)
+	at tools.jackson.core.base.ParserMinimalBase._reportUnexpectedChar(ParserMinimalBase.java:1049)
+	at tools.jackson.core.json.ReaderBasedJsonParser._handleOddName(ReaderBasedJsonParser.java:1971)
+	at tools.jackson.core.json.ReaderBasedJsonParser.nextToken(ReaderBasedJsonParser.java:738)
+	at tools.jackson.databind.deser.bean.BeanDeserializer.deserialize(BeanDeserializer.java:196)
+	at tools.jackson.databind.deser.DeserializationContextExt.readRootValue(DeserializationContextExt.java:266)
+	at tools.jackson.databind.ObjectMapper._readMapAndClose(ObjectMapper.java:2639)
+	at tools.jackson.databind.ObjectMapper.readValue(ObjectMapper.java:1544)
+	at com.minibank.kafka.TransferEventConsumer.handle(TransferEventConsumer.java:75)
+	at com.minibank.kafka.TransferEventConsumer.consumeLoop(TransferEventConsumer.java:66)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+21:51:41.633 INFO  [main] c.minibank.kafka.KafkaBehaviorDemo - Consumer running after corrupted message: false
+21:51:41.633 INFO  [main] c.minibank.kafka.KafkaBehaviorDemo - DEMO STEP 3: sending a valid event after the corrupted message
+21:51:41.634 INFO  [main] c.m.kafka.TransferEventProducer - Event evt-demo-3 sent to topic events
+21:51:44.135 INFO  [main] c.minibank.kafka.KafkaBehaviorDemo - DEMO STEP 4: reading events-dlq
+21:51:46.674 INFO  [main] c.minibank.kafka.KafkaBehaviorDemo - DLQ message count: 0
+21:51:46.675 INFO  [main] c.minibank.kafka.KafkaBehaviorDemo - DEMO RESULT: consumerRunning=false, dlqMessages=0

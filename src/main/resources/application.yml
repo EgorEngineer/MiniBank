@@ -26,3 +26,9 @@ server:
 
 minibank:
   large-transfer-threshold: 100000
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    events-topic: events
+    dlq-topic: events-dlq
+    consumer-group-id: notifications
+    consumer-enabled: true

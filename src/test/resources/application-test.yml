@@ -11,3 +11,7 @@ spring:
     open-in-view: false
   liquibase:
     enabled: false
+
+minibank:
+  kafka:
+    consumer-enabled: false
