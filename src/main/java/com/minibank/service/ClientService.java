@@ -46,11 +46,11 @@ public class ClientService {
 
     @Transactional(readOnly = true)
     public long countAccountsInDb(Long clientId) {
-        return accountRepository.countByClient_Id(clientId);
+        return accountRepository.countByClientId(clientId);
     }
 
     @Transactional(readOnly = true)
     public List<Account> getAccountsForClient(Long clientId) {
-        return accountRepository.findByClient_IdOrderByIdAsc(clientId);
+        return accountRepository.findByClientIdOrderByIdAsc(clientId);
     }
 }

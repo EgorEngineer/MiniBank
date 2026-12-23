@@ -9,7 +9,7 @@ import java.util.List;
 @Repository
 public interface AccountRepository extends JpaRepository<Account, Long> {
 
-    List<Account> findByClient_IdOrderByIdAsc(Long clientId);
+    List<Account> findByClientIdOrderByIdAsc(Long clientId);
 
-    long countByClient_Id(Long clientId);
+    long countByClientId(Long clientId);
 }

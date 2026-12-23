@@ -6,6 +6,8 @@ import com.minibank.Transaction;
 import com.minibank.config.MinibankProperties;
 import com.minibank.exception.AccountNotFoundException;
 import com.minibank.exception.InsufficientFundsException;
+import com.minibank.kafka.TransferEvent;
+import com.minibank.kafka.TransferEventProducer;
 import com.minibank.repository.AccountRepository;
 import com.minibank.repository.TransactionRepository;
 import org.junit.jupiter.api.BeforeEach;
@@ -37,12 +39,15 @@ class TransferServiceTest {
     @Mock
     private TransactionRepository transactionRepository;
 
+    @Mock
+    private TransferEventProducer eventProducer;
+
     private TransferService transferService;
 
     @BeforeEach
     void setUp() {
         MinibankProperties properties = new MinibankProperties(new BigDecimal("100000"));
-        transferService = new TransferService(accountRepository, transactionRepository, properties);
+        transferService = new TransferService(accountRepository, transactionRepository, properties, eventProducer);
     }
 
     private static Account account(String accountNumber, String balance) {
@@ -75,6 +80,15 @@ class TransferServiceTest {
                 .containsExactly("TRANSFER_OUT", "TRANSFER_IN");
         assertThat(saved.get(0).getAmount()).isEqualByComparingTo("-200");
         assertThat(saved.get(1).getAmount()).isEqualByComparingTo("200");
+
+        ArgumentCaptor<TransferEvent> eventCaptor = ArgumentCaptor.forClass(TransferEvent.class);
+        verify(eventProducer).publish(eventCaptor.capture());
+        TransferEvent event = eventCaptor.getValue();
+        assertThat(event.eventId()).isNotBlank();
+        assertThat(event.fromAccountId()).isEqualTo(1L);
+        assertThat(event.toAccountId()).isEqualTo(2L);
+        assertThat(event.amount()).isEqualByComparingTo("200");
+        assertThat(event.occurredAt()).isNotBlank();
     }
 
     @Test
@@ -90,6 +104,7 @@ class TransferServiceTest {
         assertThat(from.getBalance()).isEqualByComparingTo("100");
         verify(accountRepository, never()).save(any(Account.class));
         verifyNoInteractions(transactionRepository);
+        verifyNoInteractions(eventProducer);
     }
 
     @Test
