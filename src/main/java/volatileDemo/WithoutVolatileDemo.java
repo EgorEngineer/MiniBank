@@ -1,3 +1,5 @@
+package volatileDemo;
+
 public class WithoutVolatileDemo {
 
     private static boolean running = true;

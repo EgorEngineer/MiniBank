@@ -1,0 +1,6 @@
+
+Писатель: выставляю running = false
+ТАЙМАУТ: читатель всё ещё в while (running)
+Запись running = false не стала видна потоку-читателю
+
+Process finished with exit code 0

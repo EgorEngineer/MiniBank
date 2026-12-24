@@ -1,3 +1,5 @@
+package volatileDemo;
+
 public class WithVolatileDemo {
 
     private static volatile boolean running = true;
@@ -28,7 +30,7 @@ public class WithVolatileDemo {
         if (reader.isAlive()) {
             System.out.println("ТАЙМАУТ: читатель всё ещё в while (running)");
         } else {
-            System.out.println("OK: volatile обеспечил видимость, читатель завершился");
+            System.out.println("Volatile обеспечил видимость, читатель завершился");
         }
     }
 }
