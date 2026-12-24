@@ -1,0 +1,6 @@
+
+Писатель: выставляю running = false
+Читатель: увидел running = false и вышел из цикла, итераций: 4549377898
+Volatile обеспечил видимость, читатель завершился
+
+Process finished with exit code 0
